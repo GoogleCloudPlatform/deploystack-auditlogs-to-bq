@@ -85,6 +85,7 @@ Before we deploy the architecture, you will at least need the following informat
 For example filters, please see the next section in this ReadMe.
 * Identity groups for both Owner and Reader role on the BigQuery dataset. 
 * It is recommended to grant the [Logging Admin IAM role](https://cloud.google.com/iam/docs/understanding-roles#logging.admin) to the person running this script.
+* Because the BigQuery dataset ACL is configured authoritatively (without BigQuery's default `projectOwners`/`projectWriters`/`projectReaders` or creator ACL), the identity deploying or destroying this Terraform configuration must hold the [BigQuery Data Owner](https://cloud.google.com/bigquery/docs/access-control#bigquery.dataOwner) (`roles/bigquery.dataOwner`) or [BigQuery Admin](https://cloud.google.com/bigquery/docs/access-control#bigquery.admin) (`roles/bigquery.admin`) IAM role on the target project (or `roles/owner`) in order to update or destroy the dataset.
 
 [![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/GoogleCloudPlatform/deploystack-auditlogs-to-bq&cloudshell_image=gcr.io%2Fds-artifacts-cloudshell%2Fdeploystack_custom_image&cloudshell_git_branch=main&cloudshell_tutorial=tutorial.md)
 
